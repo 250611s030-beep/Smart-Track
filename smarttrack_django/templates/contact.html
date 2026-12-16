@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Contact Us{% endblock %}
+{% block content %}<h1>Contact us</h1><div class="card p-3" style="max-width:480px">
+<form method="post">{% csrf_token %}<input name="name" class="form-control mb-3" placeholder="Your name"><textarea name="message" class="form-control mb-3" rows="4" placeholder="How can we help?" required></textarea>
+<button class="btn btn-brand">Send message</button></form><p class="text-muted mt-3 mb-0">support@smart_track.in · Jaipur, Rajasthan</p></div>{% endblock %}

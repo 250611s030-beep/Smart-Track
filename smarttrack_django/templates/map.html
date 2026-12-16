@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Tracking Map{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}<h1>Tracking map</h1><div class="row g-3"><div class="col-md-3"><div id="list"></div><p class="text-muted small">Green is pickup, orange is delivery, the blue dot is the parcel. Positions refresh every 10 seconds.</p></div>
+<div class="col-md-9"><div id="map"></div><div id="info" class="alert alert-light border mt-2 mb-0">Pick a shipment on the left.</div></div></div>{% endblock %}
+{% block scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([22.5,79],5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+let layer=L.layerGroup().addTo(map),data=[],sel=null,first=true;
+async function load(){
+  const r=await fetch("{% url 'map_data' %}");data=await r.json();
+  if(!sel&&data.length)sel=data[0].id;
+  drawList();draw();
+}
+function drawList(){
+  document.getElementById('list').innerHTML=data.length?data.map(s=>`<div class="pick card p-2 mb-2 ${s.id==sel?'active':''}" onclick="pick('${s.id}')"><b>${s.id}</b><span class="small text-muted">${s.from.name} to ${s.to.name}</span></div>`).join(''):'<p class="text-muted">No active shipments to show.</p>';
+}
+function draw(){
+  layer.clearLayers();
+  data.forEach(s=>{
+    const a=[s.from.lat,s.from.lng],b=[s.to.lat,s.to.lng],on=s.id==sel;
+    L.polyline([a,b],{color:'#0e4a4f',weight:on?4:2,opacity:on?1:.35,dashArray:'8 8'}).addTo(layer);
+    L.circleMarker([s.now.lat,s.now.lng],{radius:on?9:6,color:'#fff',weight:2,fillColor:'#2f6fb5',fillOpacity:1}).addTo(layer).on('click',()=>pick(s.id));
+    if(on){
+      L.circleMarker(a,{radius:8,color:'#1f8a5b',fillOpacity:1}).bindTooltip(s.from.name+' (pickup)').addTo(layer);
+      L.circleMarker(b,{radius:8,color:'#e07a1f',fillOpacity:1}).bindTooltip(s.to.name+' (delivery)').addTo(layer);
+      document.getElementById('info').innerHTML=`<b>${s.id}</b> · ${s.status} · ${s.progress}% of the route covered · ETA ${s.eta}`;
+      if(first){map.fitBounds([a,b],{padding:[60,60]});first=false}
+    }
+  });
+}
+function pick(id){sel=id;first=true;drawList();draw()}
+load();setInterval(load,10000);
+</script>{% endblock %}

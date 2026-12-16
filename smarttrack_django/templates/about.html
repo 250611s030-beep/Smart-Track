@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}{% block title %}About Us{% endblock %}
+{% block content %}
+<div class="row align-items-center g-4">
+ <div class="col-lg-7">
+  <h1>About Smart Track</h1>
+  <h2 class="h4 mt-3">Smart Track - Smart Logistics &amp; Delivery Management System</h2>
+  <p>Welcome to <strong>Smart Track</strong>, a modern Logistics and Delivery Tracking Management System designed to make shipment management easier, faster, and more transparent.</p>
+  <p>Our platform provides a centralized system to manage shipments, track parcel status, monitor deliveries, and manage logistics operations efficiently.</p>
+  <p>Smart Track is designed to connect shipment management and delivery tracking through a user-friendly web application. It helps administrators manage orders, update delivery statuses, and provide customers with shipment information.</p>
+ </div>
+ <div class="col-lg-5 text-center">
+  <img src="{% static 'img/truck.svg' %}" class="img-fluid rounded" alt="Smart Track logistics delivery truck">
+ </div>
+</div>
+{% endblock %}

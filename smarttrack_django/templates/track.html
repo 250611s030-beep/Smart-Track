@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Track Parcel{% endblock %}
+{% block content %}<h1>Track parcel</h1>
+<form class="input-group mb-4" style="max-width:520px"><input name="id" value="{{ tid }}" class="form-control" placeholder="Tracking ID, e.g. ST10004" required><button class="btn btn-brand">Search</button></form>
+{% if s %}<div class="card p-3"><h2 class="h4">{{ s.tracking_id }}
+ <span class="badge text-bg-{% if s.status == 'Delivered' %}success{% elif s.status == 'Cancelled' %}danger{% elif s.status == 'In Transit' %}primary{% else %}warning{% endif %}">{{ s.status }}</span></h2>
+ <p class="text-muted">{{ s.pickup }} to {{ s.delivery }} · for {{ s.customer_name }}</p>
+ <p><b>Estimated delivery:</b> {% if s.status == 'Delivered' %}Delivered{% elif s.status == 'Cancelled' %}Not applicable{% else %}{{ s.eta|date:"d M Y" }}{% endif %}</p>
+ <h3 class="h5">Delivery history</h3><div class="timeline">{% for e in s.events.all %}<div><b>{{ e.event }}</b> · {{ e.location }}<br><span class="text-muted small">{{ e.created_at|date:"d M Y, H:i" }}</span></div>{% endfor %}</div></div>
+{% elif not tid %}<p class="text-muted">Enter the tracking ID printed on your parcel receipt.</p>{% endif %}{% endblock %}

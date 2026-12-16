@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}<h1>Create account</h1><div class="card p-3" style="max-width:420px">
+<form method="post">{% csrf_token %}
+{% for f in form %}<label class="form-label">{{ f.label }}</label><input name="{{ f.html_name }}" type="{% if f.name == 'password' %}password{% elif f.name == 'email' %}email{% else %}text{% endif %}" value="{% if f.name != 'password' %}{{ f.value|default:'' }}{% endif %}" class="form-control mb-1" required>
+{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}<div class="mb-2"></div>{% endfor %}
+<button class="btn btn-brand">Create account</button></form></div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load static %}{% block title %}Home{% endblock %}
+{% block content %}
+<div class="row align-items-center hero g-4 py-3">
+ <div class="col-md-7"><h1>Know where every parcel is, right now.</h1>
+  <p class="text-muted">Smart Track follows each shipment from pickup to doorstep. Enter a tracking ID to see its status, delivery date and full history.</p>
+  <form action="{% url 'track' %}" class="input-group input-group-lg"><input name="id" class="form-control" placeholder="Tracking ID, e.g. ST10004" required><button class="btn btn-brand">Track parcel</button></form></div>
+ <div class="col-md-5"><img src="{% static 'img/truck.svg' %}" class="img-fluid rounded" alt="Smart Track delivery truck"></div></div>
+<div class="row g-3 mt-2">
+ <div class="col-md-4"><div class="card p-3"><div class="stat">{{ total }}</div>shipments handled</div></div>
+ <div class="col-md-4"><div class="card p-3"><div class="stat">{{ rate }}%</div>delivery success rate</div></div>
+ <div class="col-md-4"><div class="card p-3"><div class="stat">{{ transit }}</div>on the road today</div></div></div>
+{% endblock %}

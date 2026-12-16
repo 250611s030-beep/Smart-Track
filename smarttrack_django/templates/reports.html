@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}<div class="d-flex flex-wrap justify-content-between mb-3"><h1 class="mb-0">Reports</h1>
+<div><a class="btn btn-brand" href="{% url 'export_xlsx' %}">Export Excel</a> <a class="btn btn-outline-secondary" href="{% url 'export_pdf' %}">Export PDF</a></div></div>
+<div class="row g-3 mb-3"><div class="col-md-4"><div class="card p-3"><div class="stat">{{ rate }}%</div>Delivery success rate</div></div>
+<div class="col-md-4"><div class="card p-3"><div class="stat">{{ delivered }}</div>Delivered</div></div><div class="col-md-4"><div class="card p-3"><div class="stat">{{ cancelled }}</div>Cancelled</div></div></div>
+<div class="row g-3"><div class="col-lg-4"><div class="card p-3"><h2 class="h5">Status split</h2><canvas id="c1"></canvas></div></div>
+<div class="col-lg-4"><div class="card p-3"><h2 class="h5">Daily report (last 7 days)</h2><canvas id="c2"></canvas></div></div>
+<div class="col-lg-4"><div class="card p-3"><h2 class="h5">Monthly report</h2><canvas id="c3"></canvas></div></div></div>
+{{ status_data|json_script:"sd" }}{{ daily_labels|json_script:"dl" }}{{ daily_data|json_script:"dd" }}{{ monthly_labels|json_script:"ml" }}{{ monthly_data|json_script:"md" }}{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>const J=id=>JSON.parse(document.getElementById(id).textContent),opt={scales:{y:{ticks:{precision:0},beginAtZero:true}},plugins:{legend:{display:false}}};
+new Chart(c1,{type:'doughnut',data:{labels:['Pending','In Transit','Delivered','Cancelled'],datasets:[{data:J('sd'),backgroundColor:['#c98a0a','#2f6fb5','#1f8a5b','#b8443a']}]}});
+new Chart(c2,{type:'bar',data:{labels:J('dl'),datasets:[{data:J('dd'),backgroundColor:'#0e4a4f'}]},options:opt});
+new Chart(c3,{type:'bar',data:{labels:J('ml'),datasets:[{data:J('md'),backgroundColor:'#f0b429'}]},options:opt});</script>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login{% endblock %}
+{% block content %}<h1>Login</h1><div class="card p-3" style="max-width:420px">
+<form method="post">{% csrf_token %}{% if form.errors %}<div class="alert alert-danger">Email or password is wrong.</div>{% endif %}
+<input type="hidden" name="next" value="{{ next }}">
+<label class="form-label">Email</label><input name="username" type="email" class="form-control mb-3" required autofocus>
+<label class="form-label">Password</label><input name="password" type="password" class="form-control mb-3" required>
+<button class="btn btn-brand">Log in</button> <a class="btn btn-link" href="{% url 'password_reset' %}">Forgot password</a></form></div>{% endblock %}

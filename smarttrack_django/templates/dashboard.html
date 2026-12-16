@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<h1>Dashboard</h1>
+<div class="row g-3 mb-4">
+ <div class="col-6 col-md"><div class="card p-3"><div class="stat">{{ total }}</div>Total shipments</div></div>
+ <div class="col-6 col-md"><div class="card p-3"><div class="stat">{{ pending }}</div>Pending deliveries</div></div>
+ <div class="col-6 col-md"><div class="card p-3"><div class="stat">{{ delivered }}</div>Delivered orders</div></div>
+ <div class="col-6 col-md"><div class="card p-3"><div class="stat">{{ transit }}</div>In transit orders</div></div>
+ <div class="col-6 col-md"><div class="card p-3"><div class="stat">{{ cancelled }}</div>Cancelled orders</div></div></div>
+<div class="row g-3"><div class="col-md-4"><div class="card p-3"><h2 class="h5">Status split</h2><canvas id="c1"></canvas></div></div>
+<div class="col-md-8"><div class="card p-3"><h2 class="h5">Latest shipments</h2><div class="table-responsive"><table class="table table-sm align-middle mb-0">
+<tr><th>ID</th><th>Customer</th><th>Route</th><th>Status</th></tr>
+{% for s in latest %}<tr><td>{{ s.tracking_id }}</td><td>{{ s.customer_name }}</td><td>{{ s.pickup }} to {{ s.delivery }}</td><td><span class="badge badge-{{ s.status|cut:' ' }} text-white">{{ s.status }}</span></td></tr>{% endfor %}</table></div></div></div></div>
+{{ status_data|json_script:"sd" }}{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>new Chart(c1,{type:'doughnut',data:{labels:['Pending','In Transit','Delivered','Cancelled'],datasets:[{data:JSON.parse(sd.textContent),backgroundColor:['#c98a0a','#2f6fb5','#1f8a5b','#b8443a']}]}});</script>{% endblock %}
